@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Welcome to anaszok blog!!! | Mockup v5: full 90s</title>
+<title>Welcome to anaszok blog!!! | Mockup v6: full 90s</title>
 <style>
   /* Dark mode by default. Colours taken from the 1999 storefront reference:
      blue headers, orange headlines, peach search box. */
@@ -28,7 +28,7 @@
   html { scrollbar-color: var(--blue2) var(--bg); }
   body {
     margin: 0; padding: 0 0 20px;
-    font: 15px/1.4 "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", sans-serif;
+    font: 16px/1.35 "Times New Roman", Times, serif;
     color: var(--text);
     background-color: var(--bg);
     /* very faint grey graph paper */
@@ -54,27 +54,26 @@
   .col-main { grid-column: 2; }
   .col-right { grid-column: 3; }
 
-  /* Logo: plain text, Comic Sans */
+  /* Logo: plain text */
   .logo { margin: 0; }
-  .logo .name { font: bold 44px/1.1 "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", sans-serif; margin: 0; color: var(--orange); text-shadow: 2px 2px 0 var(--blue); letter-spacing: 0; }
+  .logo .name { font: bold 44px/1.1 Arial, Helvetica, sans-serif; margin: 0; color: var(--orange); text-shadow: 2px 2px 0 var(--blue); letter-spacing: 0; }
 
   .hello { margin: 8px 0 0; font-weight: bold; font-size: 15px; }
-  .rainbow-text { font-weight: bold; font-size: 20px; background: linear-gradient(90deg, #ff6b6b, #ffa94d, #ffe066, #69db7c, #4dabf7, #9775fa, #ff6b6b); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: slide 4s linear infinite; }
-  @keyframes slide { to { background-position: 200% 0; } }
+  .plain-orange { font-weight: bold; font-size: 20px; color: var(--orange); }
   .blink { animation: blink 1s steps(2, start) infinite; }
   @keyframes blink { to { visibility: hidden; } }
-  .new { display: inline-block; background: var(--orange); color: #000; font: bold 11px "Comic Sans MS", "Comic Sans", sans-serif; padding: 0 4px; border: 1px solid #000; transform: rotate(-6deg); vertical-align: middle; }
+  .new { display: inline-block; background: var(--orange); color: #000; font: bold 11px Arial, Helvetica, sans-serif; padding: 0 4px; border: 1px solid #000; transform: rotate(-6deg); vertical-align: middle; }
   .hot { background: #e02020; color: #fff; }
 
-  hr.rb { border: 0; height: 5px; margin: 8px 0 12px; background: linear-gradient(90deg, #f00, #f80, #fd0, #0b0, #0bf, #46f, #b0f); }
+  hr.rb { border: 0; border-top: 1px solid #4a4a4a; margin: 8px 0 12px; }
 
   /* Sidebar boxes with beveled edges */
   .box { border: 3px outset var(--blue2); background: var(--card); margin-bottom: 14px; }
   .box h2 { margin: 0; background: var(--blue); color: #fff; font-size: 12px; letter-spacing: 2px; padding: 3px 6px; text-transform: uppercase; text-shadow: 1px 1px 0 #000; }
   .box .in { padding: 6px 8px; }
   .box.search { background: var(--peach); color: #000; }
-  .search select, .search input[type=text] { width: 100%; font: 13px "Comic Sans MS", "Comic Sans", sans-serif; margin-bottom: 6px; border: 2px inset #888; padding: 2px; background: #fff; color: #000; }
-  .btn { font: bold 12px "Comic Sans MS", "Comic Sans", sans-serif; background: #d4d0c8; border: 2px outset #fff; padding: 2px 10px; cursor: pointer; color: #000; }
+  .search select, .search input[type=text] { width: 100%; font: 13px Arial, Helvetica, sans-serif; margin-bottom: 6px; border: 2px inset #888; padding: 2px; background: #fff; color: #000; }
+  .btn { font: bold 12px Arial, Helvetica, sans-serif; background: #d4d0c8; border: 2px outset #fff; padding: 2px 10px; cursor: pointer; color: #000; }
   .btn:active { border-style: inset; }
   .cats { list-style: none; margin: 0; padding: 0; }
   .cats li { margin-bottom: 7px; font-size: 13px; line-height: 1.25; }
@@ -117,11 +116,18 @@
   .b5 { background: linear-gradient(#8b5a2b, #3e2410); color: #ffd9a0; }
   .b6 { background: #1d3a8a; color: #fff; }
   .b7 { background: repeating-linear-gradient(45deg, #ff9a2e 0 6px, #fff 6px 12px); color: #000; }
-  .b8 { background: linear-gradient(90deg, #f00, #f80, #fd0, #0b0, #0bf, #b0f); color: #fff; text-shadow: 1px 1px #000; }
 
   footer { margin-top: 12px; padding-top: 8px; border-top: 5px ridge var(--blue2); font-size: 12px; line-height: 1.7; text-align: center; }
   footer a { margin: 0 3px; }
   .tiny { color: var(--dim); font-size: 11px; }
+
+
+  /* Typography matched to the reference: Arial headings and labels, Times body text */
+  .date, .hello, .story .in, .story h3, .story .by, .box h2, .cats a.big, .rbox, .rbox h4, footer, .logo .name, .btn { font-family: Arial, Helvetica, sans-serif; }
+  .story p { font-size: 16px; }
+  .cats .sub, .arch { font-family: "Times New Roman", Times, serif; font-size: 14px; }
+  .logo .name { font-size: 40px; letter-spacing: -1px; }
+  .story h3 { font-size: 20px; }
 
   @media (max-width: 780px) {
     .grid { display: flex; flex-direction: column; }
@@ -131,7 +137,7 @@
     .page { margin: 8px 6px 0; box-shadow: 3px 3px 0 var(--blue); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .blink, .rainbow-text, .mail { animation: none; }
+    .blink, .mail { animation: none; }
   }
 </style>
 </head>
@@ -151,7 +157,7 @@
       <div class="logo">
         <h1 class="name">anaszok blog</h1>
       </div>
-      <p class="hello"><span class="rainbow-text">Welcome, reader!</span><br>
+      <p class="hello"><span class="plain-orange">Welcome, reader!</span><br>
         Already a reader? <a href="#">Subscribe by RSS</a>. You are the <b>42nd</b> visitor today! <span class="new blink">NEW!</span></p>
     </header>
 
@@ -260,7 +266,7 @@
       </section>
       <hr class="rb">
 
-      <p style="text-align:center"><span class="rainbow-text">~ Thanks for visiting! Come back soon! ~</span></p>
+      <p style="text-align:center"><span class="plain-orange">~ Thanks for visiting! Come back soon! ~</span></p>
     </main>
 
     <!-- Right column -->
@@ -320,7 +326,6 @@
         <div class="b5">Powered by coffee</div>
         <div class="b6">Valid HTML 4.01</div>
         <div class="b7">No frames!</div>
-        <div class="b8">Cool site</div>
       </div>
     </aside>
   </div>
@@ -329,7 +334,7 @@
     <a href="#">Home</a> | <a href="#">Guestbook</a> | <a href="#">Links</a> | <a href="#">Contact</a> | <a href="#">RSS</a> | <a href="#">LinkedIn</a> | <a href="#">Threads</a> | <a href="#">GitHub</a><br>
     <b>This page is best viewed at 800x600 with 256 colours.</b><br>
     Last updated: <span id="upd">December 15, 2026</span> &nbsp;|&nbsp; Copyright &copy; 2026 Anas Zokronain. All rights reserved.<br>
-    <span class="tiny">Mockup v5: sample content except "Hello World". Tags, counts, and visitor count are placeholders.</span>
+    <span class="tiny">Mockup v6: sample content except "Hello World". Tags, counts, and visitor count are placeholders.</span>
   </footer>
 </div>
 
