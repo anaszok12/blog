@@ -2,25 +2,29 @@
 import '../styles/global.css';
 import { SITE } from '../config';
 import SEO from '../components/SEO.astro';
+import SidebarLeft from '../components/SidebarLeft.astro';
+import SidebarRight from '../components/SidebarRight.astro';
 
 interface Props {
   title?: string;
   description?: string;
-  pattern?: boolean;
+  // show the "Welcome, reader!" line (home page only)
+  welcome?: boolean;
   // extra SEO details, used by blog posts
   type?: 'website' | 'article';
   image?: string;
   published?: Date;
   modified?: Date;
 }
-// pattern: show the dotted background (turned off on post pages for easier reading)
-const { title, description = SITE.description, pattern = true, type, image, published, modified } = Astro.props;
+const { title, description = SITE.description, welcome = false, type, image, published, modified } = Astro.props;
 const pageTitle = title ? `${title} | ${SITE.title}` : SITE.title;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.url.pathname.replace(/\/$/, '');
 const nav = [
-  { href: `${base}/blog/`, label: 'Blog', active: path.startsWith(`${base}/blog/`) },
-  { href: `${base}/contact/`, label: 'Contact', active: path === `${base}/contact/` },
+  { href: `${base}/`, label: 'Home', active: path === base },
+  { href: `${base}/blog/`, label: 'Blog', active: path === `${base}/blog` || (path.startsWith(`${base}/blog/`) && !path.startsWith(`${base}/blog/tags`)) },
+  { href: `${base}/blog/tags/`, label: 'Tags', active: path.startsWith(`${base}/blog/tags`) },
+  { href: `${base}/contact/`, label: 'Contact', active: path === `${base}/contact` },
 ];
 ---
 <!doctype html>
@@ -29,45 +33,45 @@ const nav = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#111113" />
+    <meta name="theme-color" content="#1a1a1a" />
     <link rel="icon" href={`${base}/favicon.ico`} sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     <link rel="manifest" href={`${base}/site.webmanifest`} />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.title} blog`} href={`${base}/rss.xml`} />
     <title>{pageTitle}</title>
     <SEO title={pageTitle} description={description} type={type} image={image} published={published} modified={modified} />
   </head>
-  <body class="min-h-dvh" id="top">
-    {pattern && <div class="pattern" aria-hidden="true"></div>}
-
-    <header class="sticky top-0 z-10 border-b border-line bg-bg/85 pt-[env(safe-area-inset-top)] backdrop-blur-md">
-      <div class="mx-auto flex h-14 max-w-3xl items-center justify-between gap-4 px-5">
-        <a href={`${base}/`} class="flex items-center gap-2.5 font-semibold text-fg">
-          <img src={`${base}/favicon.svg`} alt="" width="28" height="28" class="size-7" />
-          {SITE.title}
-        </a>
-        <nav class="flex items-center gap-1 text-[0.95rem]">
-          {nav.map((n) => (
-            <a href={n.href} aria-current={n.active ? 'page' : undefined}
-               class:list={['rounded-md px-3 py-1.5 transition-colors', n.active ? 'text-fg' : 'text-dim hover:text-fg']}>{n.label}</a>
-          ))}
-        </nav>
+  <body id="top">
+    <div class="page">
+      <p class="date" id="today"></p>
+      <div class="grid">
+        <header class="head">
+          <p class="logo"><a href={`${base}/`}>{SITE.title} blog</a></p>
+          <nav class="topnav" aria-label="Main">
+            {nav.map((n, i) => (<>{i > 0 && ' | '}<a href={n.href} aria-current={n.active ? 'page' : undefined}>{n.label}</a></>))}
+            {' | '}<a href={`${base}/rss.xml`}>RSS</a>
+          </nav>
+          {welcome && (
+            <p class="hello"><span class="plain-orange">Welcome, reader!</span><br />
+              {SITE.name}, {SITE.role}. Notes on {SITE.topics.join(', ')}.</p>
+          )}
+        </header>
+        <SidebarLeft />
+        <main class="col-main"><slot /></main>
+        <SidebarRight />
       </div>
-    </header>
 
-    <main class="mx-auto w-full max-w-3xl px-5 py-12 sm:py-16">
-      <slot />
-    </main>
-
-    <footer class="mx-auto max-w-3xl px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
-      <div class="border-t border-line pt-6 text-sm text-dim">
-        <p class="font-mono text-xs">BIM · content management · structural engineering</p>
-        <p class="mt-2">
-          © {new Date().getFullYear()} {SITE.author}{' · '}
-          {SITE.socials.map((s) => (<><a href={s.url} rel="me noopener" target="_blank" class="text-fg hover:text-accent">{s.label}</a>{' · '}</>))}
-          <a href="#top" class="text-fg hover:text-accent">Back to top</a>
-        </p>
-      </div>
-    </footer>
+      <footer>
+        <a href={`${base}/`}>Home</a> | <a href={`${base}/blog/`}>Blog</a> | <a href={`${base}/blog/tags/`}>Tags</a> | <a href={`${base}/contact/`}>Contact</a> | <a href={`${base}/rss.xml`}>RSS</a>
+        {SITE.socials.map((s) => (<>{' | '}<a href={s.url} rel="me noopener" target="_blank">{s.label}</a></>))}<br />
+        <b>This page is best viewed at 800x600 with 256 colours.</b><br />
+        Copyright &copy; {new Date().getFullYear()} {SITE.author}. <a href="#top">Back to top</a>
+      </footer>
+    </div>
+    <script is:inline>
+      // Today's date in the top right, like old storefront pages
+      try { document.getElementById('today').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) {}
+    </script>
   </body>
 </html>

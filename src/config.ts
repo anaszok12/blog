@@ -19,6 +19,9 @@ export const SITE = {
   // Paste the code from Google Search Console here (only the content="..." part)
   googleVerification: 'wjiG_uYUonU0V1BO_BqgtnrgN_F4BO_xyxzOkoHPJV8',
   topics: ['BIM', 'Content management', 'Structural engineering'],
+  // Optional "Currently" box in the right column. Add short lines, for example 'Learning: pyRevit buttons'.
+  // Leave the list empty and the box is hidden.
+  currently: [] as string[],
   // Software shown in the "Tools I use" section
   tools: ['Revit', 'AutoCAD', 'Navisworks', 'Dynamo', 'Bluebeam', 'Revizto'],
 };

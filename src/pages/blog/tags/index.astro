@@ -1,0 +1,18 @@
+---
+// The /blog/tags/ page: every tag with its post count.
+import Base from '../../../layouts/Base.astro';
+import { getPosts, getTags } from '../../../utils/posts';
+const tags = getTags(await getPosts());
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Tags" description="Browse blog posts by tag.">
+  <h1 class="pagehead">Tags</h1>
+  <p class="lead">Pick a topic to see every post about it.</p>
+  {tags.length > 0 ? (
+    <ul class="cats">
+      {tags.map((t) => (
+        <li><a class="big" href={`${base}/blog/tags/${t.slug}/`}>{t.name}</a> <span class="n">({t.count})</span></li>
+      ))}
+    </ul>
+  ) : <p class="empty">No tags yet.</p>}
+</Base>

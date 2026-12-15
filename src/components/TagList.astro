@@ -1,0 +1,10 @@
+---
+// "Tags: BIM, Revit" with every tag linking to its page.
+import { tagSlug } from '../utils/posts';
+interface Props { tags: string[] }
+const { tags } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+{tags.length > 0 && (
+  <>Tags: {tags.map((t, i) => (<>{i > 0 && ', '}<a href={`${base}/blog/tags/${tagSlug(t)}/`}>{t}</a></>))}</>
+)}

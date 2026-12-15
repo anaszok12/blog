@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Welcome to anaszok blog!!! | Mockup v6: full 90s</title>
+<style>
+  /* Dark mode by default. Colours taken from the 1999 storefront reference:
+     blue headers, orange headlines, peach search box. */
+  :root {
+    color-scheme: dark;
+    --bg: #1a1a1a;           /* page, off black */
+    --panel: #222222;        /* reading panel, off black */
+    --card: #1c1c1c;         /* boxes */
+    --blue: #01649b;         /* box headers, borders */
+    --blue2: #2f8fd0;        /* lighter blue for borders on dark */
+    --link: #6db8ff;
+    --visited: #b79cff;
+    --orange: #ff9a2e;       /* headlines */
+    --amber: #cc6600;        /* deeper orange */
+    --peach: #ffcb66;        /* search box, accents */
+    --text: #e4e1da;
+    --dim: #a8a49c;
+    --yellow: #ffee00;
+  }
+  * { box-sizing: border-box; }
+  html { scrollbar-color: var(--blue2) var(--bg); }
+  body {
+    margin: 0; padding: 0 0 20px;
+    font: 16px/1.35 "Times New Roman", Times, serif;
+    color: var(--text);
+    background-color: var(--bg);
+    /* very faint grey graph paper */
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 24px 24px, 24px 24px;
+  }
+  a { color: var(--link); }
+  a:visited { color: var(--visited); }
+  a:hover { color: #000; background: var(--peach); }
+
+  .page { max-width: 940px; margin: 14px auto 0; padding: 10px 12px 16px; background: var(--panel); border: 6px ridge var(--blue2); box-shadow: 6px 6px 0 var(--blue); }
+  .date { text-align: right; font-size: 11px; margin: 0 0 4px; color: var(--dim); }
+
+  .grid { display: grid; grid-template-columns: 190px minmax(0, 1fr) 215px; gap: 0 14px; align-items: start; }
+  .col-left { grid-column: 1; grid-row: 1 / span 2; }
+  .head { grid-column: 2 / span 2; padding-bottom: 6px; }
+  .col-main { grid-column: 2; }
+  .col-right { grid-column: 3; }
+
+  /* Logo: plain text */
+  .logo { margin: 0; }
+  .logo .name { font: bold 44px/1.1 Arial, Helvetica, sans-serif; margin: 0; color: var(--orange); text-shadow: 2px 2px 0 var(--blue); letter-spacing: 0; }
+
+  .hello { margin: 8px 0 0; font-weight: bold; font-size: 15px; }
+  .plain-orange { font-weight: bold; font-size: 20px; color: var(--orange); }
+  .blink { animation: blink 1s steps(2, start) infinite; }
+  @keyframes blink { to { visibility: hidden; } }
+  .new { display: inline-block; background: var(--orange); color: #000; font: bold 11px Arial, Helvetica, sans-serif; padding: 0 4px; border: 1px solid #000; transform: rotate(-6deg); vertical-align: middle; }
+  .hot { background: #e02020; color: #fff; }
+
+  hr.rb { border: 0; border-top: 1px solid #4a4a4a; margin: 8px 0 12px; }
+
+  /* Sidebar boxes with beveled edges */
+  .box { border: 3px outset var(--blue2); background: var(--card); margin-bottom: 14px; }
+  .box h2 { margin: 0; background: var(--blue); color: #fff; font-size: 12px; letter-spacing: 2px; padding: 3px 6px; text-transform: uppercase; text-shadow: 1px 1px 0 #000; }
+  .box .in { padding: 6px 8px; }
+  .box.search { background: var(--peach); color: #000; }
+  .search select, .search input[type=text] { width: 100%; font: 13px Arial, Helvetica, sans-serif; margin-bottom: 6px; border: 2px inset #888; padding: 2px; background: #fff; color: #000; }
+  .btn { font: bold 12px Arial, Helvetica, sans-serif; background: #d4d0c8; border: 2px outset #fff; padding: 2px 10px; cursor: pointer; color: #000; }
+  .btn:active { border-style: inset; }
+  .cats { list-style: none; margin: 0; padding: 0; }
+  .cats li { margin-bottom: 7px; font-size: 13px; line-height: 1.25; }
+  .cats li::before { content: "\25CF"; color: var(--orange); margin-right: 3px; font-size: 11px; }
+  .cats a.big { font-weight: bold; font-size: 18px; line-height: 1.1; }
+  .cats .sub { display: block; font-size: 12px; }
+  .n { color: var(--dim); font-size: 12px; }
+  .arch { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .arch li { margin: 2px 0; }
+
+  /* Stories */
+  .story { margin-bottom: 4px; overflow: hidden; }
+  .story .in { font-weight: bold; font-size: 13px; color: var(--link); margin: 0; text-transform: uppercase; letter-spacing: 1px; }
+  .story h3 { margin: 0 0 4px; font-size: 21px; line-height: 1.15; color: var(--orange); }
+  .story h3 a { color: var(--orange); }
+  .story h3 a:hover { color: #000; }
+  .story .pic { float: left; margin: 2px 10px 4px 0; border: 3px ridge var(--blue2); background: #fff; }
+  .story p { margin: 0 0 6px; font-size: 15px; }
+  .story .by { font-size: 11px; color: var(--dim); }
+
+  /* Right column */
+  .rbox { border: 3px groove var(--amber); background: var(--card); margin-bottom: 14px; font-size: 13px; }
+  .rbox h4 { margin: 0; padding: 4px 8px; background: #2a2519; color: var(--peach); font-size: 14px; border-bottom: 2px solid var(--amber); }
+  .rbox .in { padding: 6px 8px 8px; }
+  .rbox ol, .rbox ul { margin: 4px 0 6px; padding-left: 20px; }
+  .rbox li { margin-bottom: 6px; }
+  .sub2 { font-weight: bold; margin: 0 0 4px; color: var(--peach); }
+  .counter { display: inline-flex; gap: 2px; margin-top: 4px; }
+  .counter b { background: #000; color: var(--peach); font: bold 18px "Courier New", monospace; padding: 0 5px; border: 2px inset #666; }
+  .mail { display: inline-block; animation: bob 1.2s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-5px); } }
+
+  /* 88x31 buttons */
+  .b88 { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+  .b88 div { width: 88px; height: 31px; border: 1px solid #000; font: bold 9px/1.1 Arial, sans-serif; text-align: center; display: grid; place-items: center; padding: 1px; text-transform: uppercase; }
+  .b1 { background: #fff; color: #000; }
+  .b2 { background: linear-gradient(#3aa0e8, #01649b); color: #fff; text-shadow: 1px 1px #000; }
+  .b3 { background: var(--yellow); color: #01406a; }
+  .b4 { background: #000; color: var(--peach); font-family: "Courier New", monospace !important; }
+  .b5 { background: linear-gradient(#8b5a2b, #3e2410); color: #ffd9a0; }
+  .b6 { background: #1d3a8a; color: #fff; }
+  .b7 { background: repeating-linear-gradient(45deg, #ff9a2e 0 6px, #fff 6px 12px); color: #000; }
+
+  footer { margin-top: 12px; padding-top: 8px; border-top: 5px ridge var(--blue2); font-size: 12px; line-height: 1.7; text-align: center; }
+  footer a { margin: 0 3px; }
+  .tiny { color: var(--dim); font-size: 11px; }
+
+
+  /* Typography matched to the reference: Arial headings and labels, Times body text */
+  .date, .hello, .story .in, .story h3, .story .by, .box h2, .cats a.big, .rbox, .rbox h4, footer, .logo .name, .btn { font-family: Arial, Helvetica, sans-serif; }
+  .story p { font-size: 16px; }
+  .cats .sub, .arch { font-family: "Times New Roman", Times, serif; font-size: 14px; }
+  .logo .name { font-size: 40px; letter-spacing: -1px; }
+  .story h3 { font-size: 20px; }
+
+  @media (max-width: 780px) {
+    .grid { display: flex; flex-direction: column; }
+    .head { order: 1; } .col-main { order: 2; } .col-right { order: 3; } .col-left { order: 4; }
+    .story .pic { float: none; display: block; margin: 4px 0 8px; }
+    .logo .name { font-size: 32px; }
+    .page { margin: 8px 6px 0; box-shadow: 3px 3px 0 var(--blue); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .blink, .mail { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+
+<div class="page">
+  <p class="date" id="today">Tuesday, December 15, 2026</p>
+
+
+  <div class="grid">
+
+    <header class="head">
+      <div class="logo">
+        <h1 class="name">anaszok blog</h1>
+      </div>
+      <p class="hello"><span class="plain-orange">Welcome, reader!</span><br>
+        Already a reader? <a href="#">Subscribe by RSS</a>. You are the <b>42nd</b> visitor today! <span class="new blink">NEW!</span></p>
+    </header>
+
+    <!-- Left column -->
+    <aside class="col-left">
+      <div class="box search">
+        <h2>Search</h2>
+        <div class="in">
+          <select aria-label="Search in"><option>All Posts</option><option>Revit</option><option>Precast</option><option>Dynamo</option></select>
+          <input type="text" aria-label="Search words">
+          <button class="btn" type="button">GO!</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Browse by tag</h2>
+        <div class="in">
+          <ul class="cats">
+            <li><a class="big" href="#">Revit</a> <span class="n">(6)</span>
+              <span class="sub"><a href="#">Families</a>, <a href="#">Parameters</a>, <a href="#">Schedules</a>, <a href="#">Out of the box</a>...</span></li>
+            <li><a class="big" href="#">Precast</a> <span class="n">(4)</span>
+              <span class="sub"><a href="#">Double tees</a>, <a href="#">Wall panels</a>, <a href="#">Stairs</a>, <a href="#">Shop drawings</a>...</span></li>
+            <li><a class="big" href="#">Dynamo</a> <span class="n">(3)</span>
+              <span class="sub"><a href="#">Graphs</a>, <a href="#">Python</a>, <a href="#">pyRevit</a>...</span></li>
+            <li><a class="big" href="#">BIM</a> <span class="n">(5)</span>
+              <span class="sub"><a href="#">Standards</a>, <a href="#">Coordination</a>, <a href="#">Cloud models</a>...</span></li>
+            <li><a class="big" href="#">Structural</a> <span class="n">(2)</span>
+              <span class="sub"><a href="#">USA codes</a>, <a href="#">Malaysia</a>...</span></li>
+            <li><a class="big" href="#">...And more</a>
+              <span class="sub"><a href="#">All tags</a>, <a href="#">Newest posts</a>...</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Browse by month</h2>
+        <div class="in">
+          <ul class="arch">
+            <li><a href="#">December 2026</a> <span class="n">(2)</span> <span class="new blink">NEW!</span></li>
+            <li><a href="#">November 2026</a> <span class="n">(1)</span></li>
+          </ul>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- Centre column -->
+    <main class="col-main">
+
+      <section class="story">
+        <p class="in">In Revit</p>
+        <h3><a href="#">Hello World</a> <span class="new blink">NEW!</span></h3>
+        <svg class="pic" width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+          <rect width="96" height="96" fill="#e8f1f7"/>
+          <g stroke="#6d96b3" stroke-width=".8"><path d="M0 24h96M0 48h96M0 72h96M24 0v96M48 0v96M72 0v96"/></g>
+          <g fill="none" stroke="#01649b" stroke-width="2"><circle cx="24" cy="24" r="7"/><circle cx="72" cy="72" r="7"/></g>
+          <text x="20" y="27" font-family="Arial" font-size="8" fill="#01649b">A</text><text x="68" y="75" font-family="Arial" font-size="8" fill="#01649b">B</text>
+          <rect x="30" y="38" width="36" height="20" fill="#bfbfbf" stroke="#444"/>
+        </svg>
+        <p>Welcome to my blog. I am a structural and BIM engineer. Here I will share notes on <em><a href="#">BIM and Revit</a></em>: workflows, families, project setup, and lessons learned from real projects. More posts coming soon. Go to <a href="#">Revit</a>.</p>
+        <p class="by">November 2, 2026 &nbsp;|&nbsp; Tags: <a href="#">BIM</a>, <a href="#">Revit</a></p>
+      </section>
+      <hr class="rb">
+
+      <section class="story">
+        <p class="in">In Precast</p>
+        <h3><a href="#">The Double Tee Does Not Care About Your Grid</a></h3>
+        <svg class="pic" width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+          <rect width="96" height="96" fill="#f4efe2"/>
+          <polygon points="8,40 88,40 88,50 8,50" fill="#c9c9c9" stroke="#555"/>
+          <polygon points="20,50 32,50 30,76 22,76" fill="#b4b4b4" stroke="#555"/>
+          <polygon points="64,50 76,50 74,76 66,76" fill="#b4b4b4" stroke="#555"/>
+          <rect x="8" y="78" width="80" height="4" fill="#8a5a14"/>
+          <path d="M12 36l4-8M84 36l-4-8" stroke="#cc6600" stroke-width="2"/>
+        </svg>
+        <p>Sample post. Modelling a double tee is easy. Making it behave when the architect moves a gridline on Friday afternoon is the real job. We look at hosting, shared parameters and why the family should know about the bearing, not the other way round. Go to <a href="#">Precast</a>.</p>
+        <p class="by">December 9, 2026 &nbsp;|&nbsp; Tags: <a href="#">Precast</a>, <a href="#">Revit</a></p>
+      </section>
+      <hr class="rb">
+
+      <section class="story">
+        <p class="in">In Dynamo</p>
+        <h3><a href="#">Ten Clicks, Zero Scripts</a> <span class="new hot blink">HOT!</span></h3>
+        <svg class="pic" width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+          <rect width="96" height="96" fill="#1e1e1e"/>
+          <text x="8" y="26" font-family="Courier New" font-size="10" fill="#ffcb66">&gt; import clr</text>
+          <text x="8" y="42" font-family="Courier New" font-size="10" fill="#ffcb66">&gt; ???</text>
+          <text x="8" y="66" font-family="Courier New" font-size="10" fill="#ffcb66">try OOTB</text>
+          <text x="8" y="80" font-family="Courier New" font-size="10" fill="#ffcb66">first</text>
+        </svg>
+        <p>Sample post. Before writing a single line of Python, check whether Revit already does the job out of the box. Half of the scripts I have seen were solving a problem that a schedule, a filter or a Select All Instances could handle. Here is my checklist. Go to <a href="#">Dynamo</a>.</p>
+        <p class="by">December 12, 2026 &nbsp;|&nbsp; Tags: <a href="#">Dynamo</a>, <a href="#">Revit</a>, <a href="#">BIM</a></p>
+      </section>
+      <hr class="rb">
+
+      <section class="story">
+        <p class="in">In Structural</p>
+        <h3><a href="#">Two Time Zones, One Model</a></h3>
+        <svg class="pic" width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+          <rect width="96" height="96" fill="#e8f1f7"/>
+          <circle cx="30" cy="48" r="20" fill="#fff" stroke="#01649b" stroke-width="2"/><path d="M30 48V34M30 48l9 5" stroke="#01649b" stroke-width="2"/>
+          <circle cx="68" cy="48" r="20" fill="#fff" stroke="#cc6600" stroke-width="2"/><path d="M68 48V34M68 48l-8 6" stroke="#cc6600" stroke-width="2"/>
+        </svg>
+        <p>Sample post. Notes on coordinating a USA precast project from the other side of the planet: worksharing habits, issue tracking and why every RFI needs a screenshot. Go to <a href="#">Structural</a>.</p>
+        <p class="by">December 14, 2026 &nbsp;|&nbsp; Tags: <a href="#">Structural</a>, <a href="#">BIM</a></p>
+      </section>
+      <hr class="rb">
+
+      <p style="text-align:center"><span class="plain-orange">~ Thanks for visiting! Come back soon! ~</span></p>
+    </main>
+
+    <!-- Right column -->
+    <aside class="col-right">
+      <div class="rbox">
+        <h4>anaszok blog Top 5</h4>
+        <div class="in">
+          <p class="sub2">Updated whenever I remember</p>
+          <ol>
+            <li><a href="#">Ten Clicks, Zero Scripts</a><br>Dynamo</li>
+            <li><a href="#">The Double Tee Does Not Care About Your Grid</a><br>Precast</li>
+            <li><a href="#">Two Time Zones, One Model</a><br>Structural</li>
+            <li><a href="#">Hello World</a><br>BIM</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="rbox">
+        <h4>Currently</h4>
+        <div class="in">
+          <ul>
+            <li>Modelling: a precast stair family</li>
+            <li>Learning: pyRevit buttons</li>
+            <li>Reading: a very long shop drawing</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rbox">
+        <h4>Sign my Guestbook!</h4>
+        <div class="in" style="text-align:center">
+          <span class="mail"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><rect x="1" y="1" width="38" height="26" fill="#fff" stroke="#000" stroke-width="2"/><path d="M1 1l19 15L39 1" fill="none" stroke="#000" stroke-width="2"/></svg></span><br>
+          <button class="btn" type="button">Sign</button> <button class="btn" type="button">View</button>
+        </div>
+      </div>
+
+      <div class="rbox">
+        <h4>Today in Tools</h4>
+        <div class="in">
+          Free downloads of nothing, but here is what I use:
+          <ul><li>Revit</li><li>AutoCAD</li><li>Navisworks</li><li>Dynamo</li><li>Bluebeam</li><li>Revizto</li></ul>
+        </div>
+      </div>
+
+      <div class="rbox">
+        <h4>You are visitor</h4>
+        <div class="in" style="text-align:center">
+          <div class="counter"><b>0</b><b>0</b><b>0</b><b>0</b><b>4</b><b>2</b></div>
+        </div>
+      </div>
+
+      <div class="b88" aria-label="Site badges">
+        <div class="b1">Made with Notepad</div>
+        <div class="b2">Revit 2025 Ready</div>
+        <div class="b3">Now with TAGS!</div>
+        <div class="b4">View in any browser</div>
+        <div class="b5">Powered by coffee</div>
+        <div class="b6">Valid HTML 4.01</div>
+        <div class="b7">No frames!</div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <a href="#">Home</a> | <a href="#">Guestbook</a> | <a href="#">Links</a> | <a href="#">Contact</a> | <a href="#">RSS</a> | <a href="#">LinkedIn</a> | <a href="#">Threads</a> | <a href="#">GitHub</a><br>
+    <b>This page is best viewed at 800x600 with 256 colours.</b><br>
+    Last updated: <span id="upd">December 15, 2026</span> &nbsp;|&nbsp; Copyright &copy; 2026 Anas Zokronain. All rights reserved.<br>
+    <span class="tiny">Mockup v6: sample content except "Hello World". Tags, counts, and visitor count are placeholders.</span>
+  </footer>
+</div>
+
+<script>
+  // Date in the top right and "last updated" line
+  try {
+    var d = new Date().toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+    document.getElementById('today').textContent = d;
+    document.getElementById('upd').textContent = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+  } catch (e) {}
+</script>
+</body>
+</html>
