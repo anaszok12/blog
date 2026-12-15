@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Welcome to anaszok blog!!! | Mockup v4: full 90s</title>
+<title>Welcome to anaszok blog!!! | Mockup v5: full 90s</title>
 <style>
   /* Dark mode by default. Colours taken from the 1999 storefront reference:
      blue headers, orange headlines, peach search box. */
   :root {
     color-scheme: dark;
-    --bg: #0a1520;           /* page */
-    --panel: #111c28;        /* reading panel */
-    --card: #0d1823;         /* boxes */
+    --bg: #1a1a1a;           /* page, off black */
+    --panel: #222222;        /* reading panel, off black */
+    --card: #1c1c1c;         /* boxes */
     --blue: #01649b;         /* box headers, borders */
     --blue2: #2f8fd0;        /* lighter blue for borders on dark */
     --link: #6db8ff;
@@ -20,8 +20,8 @@
     --orange: #ff9a2e;       /* headlines */
     --amber: #cc6600;        /* deeper orange */
     --peach: #ffcb66;        /* search box, accents */
-    --text: #ececec;
-    --dim: #a9b4bf;
+    --text: #e4e1da;
+    --dim: #a8a49c;
     --yellow: #ffee00;
   }
   * { box-sizing: border-box; }
@@ -31,10 +31,10 @@
     font: 15px/1.4 "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", sans-serif;
     color: var(--text);
     background-color: var(--bg);
-    /* faint blue graph paper */
+    /* very faint grey graph paper */
     background-image:
-      linear-gradient(rgba(47,143,208,.14) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(47,143,208,.14) 1px, transparent 1px);
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
     background-size: 24px 24px, 24px 24px;
   }
   a { color: var(--link); }
@@ -42,7 +42,7 @@
   a:hover { color: #000; background: var(--peach); }
 
   /* Marquee strip */
-  .ticker { background: #000; color: var(--peach); font: bold 14px "Courier New", monospace; padding: 3px 0; border-bottom: 3px ridge var(--blue2); }
+  .ticker { background: #121212; color: var(--peach); font: bold 14px "Courier New", monospace; padding: 3px 0; border-bottom: 3px ridge var(--blue2); }
   .ticker marquee { display: block; }
 
   .page { max-width: 940px; margin: 14px auto 0; padding: 10px 12px 16px; background: var(--panel); border: 6px ridge var(--blue2); box-shadow: 6px 6px 0 var(--blue); }
@@ -97,7 +97,7 @@
 
   /* Right column */
   .rbox { border: 3px groove var(--amber); background: var(--card); margin-bottom: 14px; font-size: 13px; }
-  .rbox h4 { margin: 0; padding: 4px 8px; background: #2b2314; color: var(--peach); font-size: 14px; border-bottom: 2px solid var(--amber); }
+  .rbox h4 { margin: 0; padding: 4px 8px; background: #2a2519; color: var(--peach); font-size: 14px; border-bottom: 2px solid var(--amber); }
   .rbox .in { padding: 6px 8px 8px; }
   .rbox ol, .rbox ul { margin: 4px 0 6px; padding-left: 20px; }
   .rbox li { margin-bottom: 6px; }
@@ -329,7 +329,7 @@
     <a href="#">Home</a> | <a href="#">Guestbook</a> | <a href="#">Links</a> | <a href="#">Contact</a> | <a href="#">RSS</a> | <a href="#">LinkedIn</a> | <a href="#">Threads</a> | <a href="#">GitHub</a><br>
     <b>This page is best viewed at 800x600 with 256 colours.</b><br>
     Last updated: <span id="upd">December 15, 2026</span> &nbsp;|&nbsp; Copyright &copy; 2026 Anas Zokronain. All rights reserved.<br>
-    <span class="tiny">Mockup v4: sample content except "Hello World". Tags, counts, and visitor count are placeholders.</span>
+    <span class="tiny">Mockup v5: sample content except "Hello World". Tags, counts, and visitor count are placeholders.</span>
   </footer>
 </div>
 
