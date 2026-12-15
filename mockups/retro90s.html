@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Welcome to anaszok.com!!! | Mockup v2: full 90s</title>
+<title>Welcome to anaszok blog!!! | Mockup v3: full 90s</title>
 <style>
   :root {
     --turq: #2dd4bf;         /* brand turquoise */
@@ -37,11 +37,6 @@
 
   .page { max-width: 940px; margin: 14px auto 0; padding: 10px 12px 16px; background: var(--pale); border: 6px ridge var(--turq); box-shadow: 6px 6px 0 var(--turq); }
   .date { text-align: right; font-size: 11px; margin: 0 0 4px; }
-
-  /* Under construction banner */
-  .uc { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 10px; padding: 5px 8px;
-        background: repeating-linear-gradient(-45deg, var(--yellow) 0 14px, #000 14px 28px); border: 2px solid #000; }
-  .uc span { background: var(--yellow); border: 2px solid #000; padding: 1px 10px; font-weight: bold; letter-spacing: 2px; font-size: 13px; }
 
   .grid { display: grid; grid-template-columns: 190px minmax(0, 1fr) 215px; gap: 0 14px; align-items: start; }
   .col-left { grid-column: 1; grid-row: 1 / span 2; }
@@ -79,8 +74,6 @@
   .n { color: #555; font-size: 12px; }
   .arch { list-style: none; margin: 0; padding: 0; font-size: 14px; }
   .arch li { margin: 2px 0; }
-  .ring { text-align: center; font-size: 12px; }
-  .ring .row { display: flex; justify-content: center; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
 
   /* Stories */
   .story { margin-bottom: 4px; overflow: hidden; }
@@ -134,25 +127,20 @@
 <body>
 
 <div class="ticker">
-  <marquee id="mq" scrollamount="5">*** WELCOME TO ANASZOK.COM *** NOW WITH TAGS AND MONTHLY ARCHIVES *** BEST VIEWED WITH REVIT 2025 OR HIGHER *** PLEASE SIGN MY GUESTBOOK *** THANKS FOR VISITING ***</marquee>
+  <marquee id="mq" scrollamount="5">*** WELCOME TO ANASZOK BLOG *** NOW WITH TAGS AND MONTHLY ARCHIVES *** BEST VIEWED WITH REVIT 2025 OR HIGHER *** PLEASE SIGN MY GUESTBOOK *** THANKS FOR VISITING ***</marquee>
 </div>
 
 <div class="page">
   <p class="date" id="today">Tuesday, December 15, 2026</p>
 
-  <div class="uc">
-    <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M3 15a10 10 0 0 1 20 0z" fill="var(--yellow)" stroke="#000" stroke-width="1.5"/><rect x="1" y="15" width="24" height="3" fill="#000"/><rect x="11" y="3" width="4" height="8" fill="#f80" stroke="#000"/></svg>
-    <span class="blink">UNDER CONSTRUCTION</span>
-    <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M3 15a10 10 0 0 1 20 0z" fill="var(--yellow)" stroke="#000" stroke-width="1.5"/><rect x="1" y="15" width="24" height="3" fill="#000"/><rect x="11" y="3" width="4" height="8" fill="#f80" stroke="#000"/></svg>
-  </div>
 
   <div class="grid">
 
     <header class="head">
       <div class="logo">
-        <h1 class="name">anaszok.com</h1>
+        <h1 class="name">anaszok blog</h1>
       </div>
-      <p class="hello"><span class="rainbow-text">Welcome, reader! Everything on this site is free!!!</span><br>
+      <p class="hello"><span class="rainbow-text">Welcome, reader!</span><br>
         Already a reader? <a href="#">Subscribe by RSS</a>. You are the <b>42nd</b> visitor today! <span class="new blink">NEW!</span></p>
     </header>
 
@@ -197,17 +185,6 @@
         </div>
       </div>
 
-      <div class="box">
-        <h2>BIM Webring</h2>
-        <div class="in ring">
-          This site is a proud member of the <b>BIM Webring</b>!
-          <div class="row">
-            <button class="btn" type="button">&lt;&lt; Prev</button>
-            <button class="btn" type="button">Random</button>
-            <button class="btn" type="button">Next &gt;&gt;</button>
-          </div>
-        </div>
-      </div>
     </aside>
 
     <!-- Centre column -->
@@ -278,7 +255,7 @@
     <!-- Right column -->
     <aside class="col-right">
       <div class="rbox">
-        <h4>anaszok.com Top 5</h4>
+        <h4>anaszok blog Top 5</h4>
         <div class="in">
           <p class="sub2">Updated whenever I remember</p>
           <ol>
@@ -341,7 +318,7 @@
     <a href="#">Home</a> | <a href="#">Guestbook</a> | <a href="#">Links</a> | <a href="#">Contact</a> | <a href="#">RSS</a> | <a href="#">LinkedIn</a> | <a href="#">Threads</a> | <a href="#">GitHub</a><br>
     <b>This page is best viewed at 800x600 with 256 colours.</b><br>
     Last updated: <span id="upd">December 15, 2026</span> &nbsp;|&nbsp; Copyright &copy; 2026 Anas Zokronain. All rights reserved.<br>
-    <span class="tiny">Mockup v2: sample content except "Hello World". Tags, counts, webring and visitor count are placeholders.</span>
+    <span class="tiny">Mockup v3: sample content except "Hello World". Tags, counts, and visitor count are placeholders.</span>
   </footer>
 </div>
 
