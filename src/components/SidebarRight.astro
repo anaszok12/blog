@@ -1,0 +1,55 @@
+---
+// Right column: newest posts, optional "Currently" list, email box, tools, badges.
+import { SITE } from '../config';
+import { getPosts } from '../utils/posts';
+const latest = (await getPosts()).slice(0, 5);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<aside class="col-right">
+  {latest.length > 0 && (
+    <div class="rbox">
+      <h4>Latest posts</h4>
+      <div class="in">
+        <p class="sub2">Newest first</p>
+        <ol>
+          {latest.map((p) => (
+            <li><a href={`${base}/blog/${p.id}/`}>{p.data.title}</a>{p.data.tags[0] && <><br />{p.data.tags[0]}</>}</li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  )}
+
+  {SITE.currently.length > 0 && (
+    <div class="rbox">
+      <h4>Currently</h4>
+      <div class="in"><ul>{SITE.currently.map((c) => <li>{c}</li>)}</ul></div>
+    </div>
+  )}
+
+  <div class="rbox">
+    <h4>Write to me!</h4>
+    <div class="in" style="text-align:center">
+      <span class="mail"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><rect x="1" y="1" width="38" height="26" fill="#fff" stroke="#000" stroke-width="2"/><path d="M1 1l19 15L39 1" fill="none" stroke="#000" stroke-width="2"/></svg></span><br />
+      <a class="btn" href={`mailto:${SITE.email}`}>Email</a> <a class="btn" href={`${base}/contact/`}>Contact</a>
+    </div>
+  </div>
+
+  <div class="rbox">
+    <h4>Today in Tools</h4>
+    <div class="in">
+      Free downloads of nothing, but here is what I use:
+      <ul>{SITE.tools.map((t) => <li>{t}</li>)}</ul>
+    </div>
+  </div>
+
+  <div class="b88" aria-label="Site badges">
+    <div class="b1">Built with Astro</div>
+    <div class="b2">Revit 2025 ready</div>
+    <div class="b3">Now with tags!</div>
+    <div class="b4">View in any browser</div>
+    <div class="b5">Powered by coffee</div>
+    <div class="b6">Hosted on GitHub</div>
+    <div class="b7">No frames!</div>
+  </div>
+</aside>

@@ -48,3 +48,19 @@ export function groupByMonth(posts: Post[]) {
   }
   return groups;
 }
+
+// Month list for the sidebar: key "2026-11", label "November 2026", number of posts.
+export function getMonths(posts: Post[]) {
+  return groupByMonth(posts).map((g) => ({ key: g.key, label: g.label, count: g.posts.length, posts: g.posts }));
+}
+
+// A post counts as NEW for 14 days after its date (worked out when the site is built).
+export function isNew(post: Post, days = 14): boolean {
+  return Date.now() - post.data.date.valueOf() < days * 24 * 60 * 60 * 1000;
+}
+
+// Short plain text preview, used when a post has no description.
+export function excerpt(post: Post, length = 220): string {
+  const text = (post.body ?? '').replace(/[#*_>`\[\]]/g, '').replace(/\s+/g, ' ').trim();
+  return text.length > length ? text.slice(0, length).trimEnd() + '...' : text;
+}
